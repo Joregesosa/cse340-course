@@ -1,7 +1,7 @@
 import express from "express";
 import { fileURLToPath } from "url";
 import path from "path";
-import { testConnection } from "./src/models/db.js";  
+import { testConnection } from "./src/models/db.js";
 import router from "./src/routes.js";
 import session from "express-session";
 import flash from "./src/middleware/flash.js";
@@ -19,12 +19,14 @@ const __dirname = path.dirname(__filename);
 const app = express();
 
 // Set up session management
-app.use(session({
+app.use(
+  session({
     secret: SESSION_SECRET,
     resave: false,
     saveUninitialized: true,
-    cookie: { maxAge: 60 * 60 * 1000 } // Session expires after 1 hour of inactivity
-}));
+    cookie: { maxAge: 60 * 60 * 1000 }, // Session expires after 1 hour of inactivity
+  }),
+);
 
 app.use(flash);
 
@@ -54,11 +56,15 @@ app.use((req, res, next) => {
 
 // Middleware to make NODE_ENV available to all templates
 app.use((req, res, next) => {
+  res.locals.isLoggedIn = false;
+  if (req.session && req.session.user) {
+    res.locals.isLoggedIn = true;
+  }
   res.locals.NODE_ENV = NODE_ENV;
   next();
 });
 
-app.use(router)
+app.use(router);
 
 // Catch-all route for 404 errors
 app.use((req, res, next) => {

@@ -32,8 +32,11 @@ import {
 } from "./controllers/categories.js";
 import { testErrorPage } from "./controllers/errors.js";
 import {
+  processLoginForm,
+  processLogout,
   processUserRegistrationForm,
   registrationValidation,
+  showLoginForm,
   showUserRegistrationForm,
 } from "./controllers/users.js";
 
@@ -74,11 +77,11 @@ router.post("/new-category", categoryValidation, processNewCategoryForm);
 
 // User registration routes
 router.get("/register", showUserRegistrationForm);
-router.post(
-  "/register",
-  registrationValidation,
-  processUserRegistrationForm,
-);
+router.post("/register", registrationValidation, processUserRegistrationForm);
+// User login routes
+router.get('/login', showLoginForm);
+router.post('/login', processLoginForm);
+router.get('/logout', processLogout);
 
 // error-handling routes
 router.get("/test-error", testErrorPage);

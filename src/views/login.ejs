@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+<main>
+  <h1><%= title %></h1>
+  <p>Sign in with your email and password.</p>
+
+  <form action="/login" method="POST" class="form-card">
+    <div class="form-group">
+      <label for="email">Email (Username)</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="you@example.com"
+        autocomplete="username"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        required
+      />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Login</button>
+      <a href="/" class="btn btn-secondary">Cancel</a>
+      <span class="form-hint">No account yet? <a href="/register">Register</a></span>
+    </div>
+  </form>
+</main>
+
+<%- include('partials/footer') %>
