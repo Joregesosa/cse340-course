@@ -36,9 +36,11 @@ import {
   processLogout,
   processUserRegistrationForm,
   registrationValidation,
+  showDashboard,
   showLoginForm,
   showUserRegistrationForm,
 } from "./controllers/users.js";
+import { requireLogin } from "./middleware/requireLogin.js";
 
 const router = express.Router();
 
@@ -82,6 +84,8 @@ router.post("/register", registrationValidation, processUserRegistrationForm);
 router.get('/login', showLoginForm);
 router.post('/login', processLoginForm);
 router.get('/logout', processLogout);
+
+router.get("/dashboard", requireLogin, showDashboard);
 
 // error-handling routes
 router.get("/test-error", testErrorPage);

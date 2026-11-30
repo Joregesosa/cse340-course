@@ -138,7 +138,7 @@ export const processLoginForm = async (req, res) => {
         console.log("User logged in:", user);
       }
 
-      res.redirect("/");
+      res.redirect("/dashboard");
     } else {
       req.flash("error", "Invalid email or password.");
       res.redirect("/login");
@@ -162,4 +162,18 @@ export const processLogout = async (req, res) => {
   console.log("User logged out", req.session.user, req.session);
   req.flash("success", "Logout successful!");
   res.redirect("/login");
+};
+
+/**
+ * Show the user's dashboard.
+ * @param {Object} req - The request object.
+ * @param {Object} res - The response object.
+ */
+export const showDashboard = (req, res) => {
+  const user = req.session.user;
+  res.render("dashboard", {
+    title: "Dashboard",
+    name: user.name,
+    email: user.email,
+  });
 };
