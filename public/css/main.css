@@ -383,6 +383,27 @@ main ul li strong {
   box-shadow: var(--shadow-md);
 }
 
+/* Role badge (users list) */
+.badge {
+  display: inline-block;
+  margin-top: var(--spacing-xs);
+  padding: 0.1rem var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: var(--color-text-muted);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.badge-admin {
+  color: #ffffff;
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
 /* Action links under a page's content (add / edit) */
 .page-actions {
   display: flex;

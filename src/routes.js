@@ -39,6 +39,7 @@ import {
   showDashboard,
   showLoginForm,
   showUserRegistrationForm,
+  showUsersPage,
 } from "./controllers/users.js";
 import { requireLogin, requireRole } from "./middleware/access.js";
 
@@ -120,6 +121,7 @@ router.post("/login", processLoginForm);
 router.get("/logout", processLogout);
 
 router.get("/dashboard", requireLogin, showDashboard);
+router.get("/users", requireRole("admin"), showUsersPage);
 
 // error-handling routes
 router.get("/test-error", testErrorPage);

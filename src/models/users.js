@@ -24,7 +24,7 @@ const createUser = async (name, email, passwordHash) => {
 
 const findUserByEmail = async (email) => {
   const query = `
-      SELECT u.user_id, u.email, u.password_hash, r.role_name 
+      SELECT u.user_id, u.name, u.email, u.password_hash, r.role_name
       FROM users u
       JOIN roles r ON u.role_id = r.role_id
       WHERE u.email = $1
@@ -40,4 +40,22 @@ const findUserByEmail = async (email) => {
   return result.rows[0];
 };
 
-export { createUser, findUserByEmail };
+/**
+ * Retrieves all registered users with their role names.
+ * Never selects password_hash.
+ * @returns {Array} An array of user objects (user_id, name, email, role_name).
+ */
+const getAllUsers = async () => {
+  const query = `
+      SELECT u.user_id, u.name, u.email, r.role_name
+      FROM users u
+      JOIN roles r ON u.role_id = r.role_id
+      ORDER BY u.name;
+    `;
+
+  const result = await db.query(query);
+
+  return result.rows;
+};
+
+export { createUser, findUserByEmail, getAllUsers };

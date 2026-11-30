@@ -1,5 +1,5 @@
 import bcrypt from "bcrypt";
-import { createUser, findUserByEmail } from "../models/users.js";
+import { createUser, findUserByEmail, getAllUsers } from "../models/users.js";
 import { body, validationResult } from "express-validator";
 
 // Define validation and sanitization rules for the registration form
@@ -176,4 +176,16 @@ export const showDashboard = (req, res) => {
     name: user.name,
     email: user.email,
   });
+};
+
+/**
+ * Show the page that lists all registered users (admin only).
+ * @param {Object} req - The request object.
+ * @param {Object} res - The response object.
+ */
+export const showUsersPage = async (req, res) => {
+  const users = await getAllUsers();
+  const title = "Registered Users";
+
+  res.render("users", { title, users });
 };
