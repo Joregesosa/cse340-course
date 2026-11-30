@@ -16,8 +16,10 @@
       <% })  
     %> 
   </ul>
-  <div class="page-actions">
-    <a href="/new-organization" class="btn btn-primary">+ Add a new organization</a>
-  </div>
+  <% if (user && user.role_name === 'admin') { %>
+    <div class="page-actions">
+      <a href="/new-organization" class="btn btn-primary">+ Add a new organization</a>
+    </div>
+  <% } %>
 </main>
 <%- include('partials/footer') %>

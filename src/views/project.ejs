@@ -16,9 +16,11 @@
             <li><a href="/category/<%= cat.category_id %>"><%= cat.name %></a></li>
         <% }) %>
     </ul>
-    <div class="page-actions"> 
-        <a href="/edit-project/<%= project.project_id %>" class="btn btn-primary">Edit Project</a>
-        <a href="/assign-categories/<%= project.project_id %>" class="btn btn-secondary">Edit Categories</a>
-    </div>
+    <% if (user && user.role_name === 'admin') { %>
+        <div class="page-actions"> 
+            <a href="/edit-project/<%= project.project_id %>" class="btn btn-primary">Edit Project</a>
+            <a href="/assign-categories/<%= project.project_id %>" class="btn btn-secondary">Edit Categories</a>
+        </div>
+    <% } %>
 </main>
 <%- include('partials/footer') %>

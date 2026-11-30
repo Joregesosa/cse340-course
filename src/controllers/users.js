@@ -22,8 +22,8 @@ export const registrationValidation = [
   body("password")
     .notEmpty()
     .withMessage("Password is required")
-    .isLength({ min: 8, max: 72 })
-    .withMessage("Password must be between 8 and 72 characters"),
+    .isLength({ min: 6, max: 72 })
+    .withMessage("Password must be between 6 and 72 characters"),
 ];
 
 /**

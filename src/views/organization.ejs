@@ -13,8 +13,10 @@
             <li><a href="/project/<%= project.project_id %>"><%= project.title %></a></li>
         <% }) %>
     </ul>
-    <div class="page-actions">
-        <a href="/edit-organization/<%= organizationDetails.organization_id %>" class="btn btn-secondary">Edit Organization</a>
-    </div>
+    <% if (user && user.role_name === 'admin') { %>
+        <div class="page-actions">
+            <a href="/edit-organization/<%= organizationDetails.organization_id %>" class="btn btn-secondary">Edit Organization</a>
+        </div>
+    <% } %>
 </main>
 <%- include('partials/footer') %>
